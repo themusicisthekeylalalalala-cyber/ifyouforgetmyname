@@ -481,8 +481,6 @@
             border: none;
             background: transparent;
             flex-shrink: 0;
-        position: relative;
-    z-index: 2; 
         }
 
         .icon-user-row .username {
@@ -788,8 +786,8 @@
 .icon-user-row::before {
     content: "";
     position: absolute;
-    pointer-events: none; 
-    z-index: 1;          
+    pointer-events: none; /* клики проходят сквозь */
+    z-index: 10;          /* поверх аватарки */
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -799,7 +797,7 @@
     background-image: url('hat.png');
     width: 60px;
     height: 60px;
-    top: -30px;
+    top: -20px;
     left: 18px;
     transform: rotate(12deg);
 }
@@ -808,7 +806,7 @@
     background-image: url('antlers.png');
     width: 80px;
     height: 80px;
-    top: -40px;
+    top: -38px;
     left: 0;
     transform: rotate(-4deg);
 }
