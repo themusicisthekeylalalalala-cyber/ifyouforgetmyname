@@ -778,6 +778,53 @@
                 font-size: 0.55rem;
             }
         }
+
+        .icon-user-row {
+    position: relative;
+}
+
+.icon-user-row::before {
+    content: "";
+    position: absolute;
+    pointer-events: none; /* клики проходят сквозь */
+    z-index: 10;          /* поверх аватарки */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.icon-user-row.jm-avatar::before {
+    background-image: url('hat.png');
+    width: 60px;
+    height: 60px;
+    top: -38px;
+    left: 18px;
+    transform: rotate(12deg);
+}
+
+.icon-user-row.sm-avatar::before {
+    background-image: url('antlers.png');
+    width: 80px;
+    height: 80px;
+    top: -48px;
+    left: 0;
+    transform: rotate(-4deg);
+}
+
+@media (max-width: 800px) {
+    .icon-user-row.jm-avatar::before {
+        width: 45px;
+        height: 45px;
+        top: -28px;
+        left: 12px;
+    }
+    .icon-user-row.sm-avatar::before {
+        width: 60px;
+        height: 60px;
+        top: -36px;
+        left: 0;
+    }
+}
     </style>
 </head>
 <body>
@@ -4035,7 +4082,13 @@ pagesData[177] = {
         if (i !== 0) pageDiv.style.display = 'none';
         
 const iconRow = document.createElement('div');
-        iconRow.className = 'icon-user-row';
+iconRow.className = 'icon-user-row';
+
+if (page.author === "JM") {
+    iconRow.classList.add('jm-avatar');
+} else if (page.author === "SM") {
+    iconRow.classList.add('sm-avatar');
+}
 
         let extraHtml = '';
         if (page.author === "JM") {
